@@ -1,0 +1,135 @@
+<view class="screen home">
+  <navbar brand="{{true}}" tone="cream"></navbar>
+
+  <view class="hero xy-motion">
+    <image class="hero__bg" src="/assets/hero.jpg" mode="aspectFill"></image>
+    <view class="hero__copy">
+      <view class="hero__tag">每日鲜果 · 云南直采</view>
+      <view class="hero__title">
+        <text class="hero__line">配送到家</text>
+        <text class="hero__line hero__line--sub">满 ¥58 免运费</text>
+      </view>
+      <text class="hero__desc">新鲜水果 · 送货上门 · 下单即享便利配送</text>
+      <view class="hero__cta" bindtap="goShop" hover-class="is-pressed">
+        <text>去挑水果</text>
+        <view class="hero__cta-arrow"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="merchant">
+    <image class="merchant__logo" src="/assets/logo.png" mode="aspectFit"></image>
+    <view class="merchant__info">
+      <text class="merchant__name">{{store.name}}</text>
+      <text class="merchant__meta">{{store.distance}} · {{store.deliveryNote}}</text>
+    </view>
+    <view class="merchant__enter" bindtap="goShop" hover-class="is-pressed">进店</view>
+  </view>
+
+  <view class="scene-wrap">
+    <image class="scene" src="/assets/store-scene.jpg" mode="aspectFill"></image>
+    <view class="choice-row">
+      <view class="choice" bindtap="showPickupInfo" hover-class="choice--pressed">
+        <view class="choice__copy">
+          <text class="choice__en">SELF PICKUP</text>
+          <text class="choice__cn">自取</text>
+        </view>
+        <image class="choice__icon" src="/assets/icons/basket.png" mode="aspectFit"></image>
+      </view>
+      <view class="choice-plus">+</view>
+      <view class="choice" bindtap="showDeliveryInfo" hover-class="choice--pressed">
+        <view class="choice__copy">
+          <text class="choice__en">FRESH DELIVERY</text>
+          <text class="choice__cn">配送</text>
+        </view>
+        <image class="choice__icon" src="/assets/icons/scooter.png" mode="aspectFit"></image>
+      </view>
+    </view>
+  </view>
+
+  <view class="search" bindtap="goSearch" hover-class="search--pressed">
+    <image class="search__icon" src="/assets/icons/search.png" mode="aspectFit"></image>
+    <text class="search__placeholder">搜一搜：草莓 / 阳光玫瑰 / 水果礼盒</text>
+    <view class="search__badge">今日鲜</view>
+  </view>
+
+  <view class="catalog">
+    <view class="morning" bindtap="goShop" hover-class="morning--pressed">
+      <image class="morning__bg" src="/assets/morning.jpg" mode="aspectFill"></image>
+      <view class="morning__copy">
+        <text class="morning__title">每天早上八点</text>
+        <text class="morning__title morning__title--strong">新货到店</text>
+        <text class="morning__sub">新鲜直达，敬请关注</text>
+      </view>
+    </view>
+
+    <view class="mast">
+      <view class="mast__icon">🍉</view>
+      <view class="mast__title-wrap">
+        <text class="mast__eng">HOT fruit</text>
+        <view class="mast__title-row">
+          <text class="mast__title">爆品</text>
+          <text class="mast__title mast__title--hash">当季鲜果#</text>
+        </view>
+      </view>
+      <view class="mast__more" bindtap="goSeasonal" hover-class="is-pressed">
+        <text>查看更多</text>
+        <view class="mast__chevron"></view>
+      </view>
+    </view>
+
+    <view class="product-grid">
+      <view class="product-grid__item" wx:for="{{featured}}" wx:key="id">
+        <product-card product="{{item}}" variant="grid" bind:add="handleAdd"></product-card>
+      </view>
+    </view>
+
+    <view class="mast mast--gift">
+      <view class="mast__icon mast__icon--gift">🎁</view>
+      <view class="mast__title-wrap">
+        <text class="mast__eng mast__eng--orange">Fruit Gift Box</text>
+        <view class="mast__title-row">
+          <text class="mast__title">精品水果礼盒</text>
+        </view>
+        <text class="mast__sub">送朋友、送家人，都体面</text>
+      </view>
+      <view class="mast__more" bindtap="goGift" hover-class="is-pressed">
+        <text>更多礼盒</text>
+        <view class="mast__chevron"></view>
+      </view>
+    </view>
+
+    <view class="product-grid">
+      <view class="product-grid__item" wx:for="{{gifts}}" wx:key="id">
+        <product-card product="{{item}}" variant="grid" bind:add="handleAdd"></product-card>
+      </view>
+    </view>
+
+    <view class="farm">
+      <view class="farm__head">
+        <text class="farm__icon">🥚</text>
+        <view class="farm__copy">
+          <text class="farm__title">农场直供</text>
+          <text class="farm__sub">从农场到餐桌，少一道中转</text>
+        </view>
+        <view class="farm__line"></view>
+      </view>
+      <view class="product-grid product-grid--farm">
+        <view class="product-grid__item" wx:for="{{farm}}" wx:key="id">
+          <product-card product="{{item}}" variant="grid" bind:add="handleAdd"></product-card>
+        </view>
+      </view>
+    </view>
+
+    <view class="home-footer">
+      <view class="home-footer__link" bindtap="openStoreInfo" hover-class="is-pressed">
+        <text>查看鲜野市集信息</text>
+        <view class="home-footer__chevron"></view>
+      </view>
+      <text class="home-footer__end">— 到底了 —</text>
+      <text class="home-footer__note">演示店铺 · 下单只保存在本机，不产生真实扣款</text>
+    </view>
+  </view>
+
+  <service-fab></service-fab>
+</view>

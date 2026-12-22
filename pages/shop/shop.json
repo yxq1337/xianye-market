@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "product-card": "/components/product-card/index",
+    "empty-state": "/components/empty-state/index",
+    "service-fab": "/components/service-fab/index"
+  }
+}

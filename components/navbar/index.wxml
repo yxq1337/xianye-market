@@ -1,0 +1,30 @@
+<view class="navbar navbar--{{tone}}" style="padding-top: {{statusBarHeight}}px;">
+  <view class="navbar__bar" style="height: {{barHeight}}px;">
+    <view
+      wx:if="{{back}}"
+      class="navbar__back"
+      bindtap="handleBack"
+      hover-class="navbar__back--pressed"
+      aria-role="button"
+      aria-label="返回"
+    >
+      <view class="navbar__chevron"></view>
+    </view>
+
+    <view class="navbar__copy {{back ? 'navbar__copy--indented' : ''}}">
+      <block wx:if="{{brand}}">
+        <image class="navbar__logo" src="/assets/logo.png" mode="aspectFit"></image>
+        <view class="navbar__brand-wrap">
+          <text class="navbar__brand">鲜野市集</text>
+          <text class="navbar__brand-meta">XIANYE MARKET</text>
+        </view>
+      </block>
+      <block wx:else>
+        <text class="navbar__title">{{title}}</text>
+        <text wx:if="{{meta}}" class="navbar__meta">{{meta}}</text>
+      </block>
+    </view>
+
+    <view class="navbar__space"></view>
+  </view>
+</view>

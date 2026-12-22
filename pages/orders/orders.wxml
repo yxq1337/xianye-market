@@ -1,0 +1,116 @@
+<view class="screen orders">
+  <navbar back="{{true}}" title="我的订单" meta="鲜野市集"></navbar>
+
+  <view class="orders__head">
+    <text class="orders__title">我的订单</text>
+    <text class="orders__sub">本地保存 · 仅这台设备可见</text>
+  </view>
+
+  <view wx:if="{{fresh}}" class="fresh">
+    <text class="fresh__emoji">🍊</text>
+    <view class="fresh__copy">
+      <text class="fresh__title">下单成功</text>
+      <text class="fresh__body">已收到你的订单，接下来交给分拣台。</text>
+    </view>
+    <text class="fresh__close" bindtap="dismissFresh">收起</text>
+  </view>
+
+  <view class="order-filters">
+    <view
+      wx:for="{{filters}}"
+      wx:key="id"
+      class="order-filter {{filter === item.id ? 'is-active' : ''}}"
+      data-filter="{{item.id}}"
+      bindtap="setFilter"
+      hover-class="order-filter--pressed"
+      aria-role="tab"
+    >
+      <text class="order-filter__name">{{item.name}}</text>
+      <text class="order-filter__count number">{{item.count}}</text>
+    </view>
+  </view>
+
+  <view class="orders__list" wx:if="{{!empty}}">
+    <view class="order" wx:for="{{visibleOrders}}" wx:key="id">
+      <view class="order__head">
+        <view class="order__identity">
+          <text class="order__id number">{{item.id}}</text>
+          <text class="order__time">{{item.timeText}}</text>
+        </view>
+        <view class="order__status {{item.isPending ? 'is-pending' : 'is-done'}}">
+          {{item.statusText}}
+        </view>
+      </view>
+
+      <view class="order__items">
+        <view class="order__item" wx:for="{{item.items}}" wx:for-item="line" wx:key="productId">
+          <image
+            class="order__image"
+            src="{{line.image}}"
+            mode="aspectFill"
+            data-id="{{line.productId}}"
+            bindtap="openProduct"
+            lazy-load="{{true}}"
+          ></image>
+          <view class="order__item-body">
+            <text class="order__item-name">{{line.name}}</text>
+            <text class="order__item-spec">{{line.spec}} × {{line.qty}}</text>
+          </view>
+          <text class="order__item-price number">¥{{line.lineTotalText}}</text>
+        </view>
+      </view>
+
+      <view class="order__address">
+        <text class="order__address-label">{{item.deliveryText}}</text>
+        <text class="order__address-text">{{item.addressLine}}</text>
+      </view>
+
+      <view wx:if="{{item.note}}" class="order__note">
+        <text class="order__note-label">备注</text>
+        <text class="order__note-text">{{item.note}}</text>
+      </view>
+
+      <view class="order__foot">
+        <view class="order__total-block">
+          <view class="order__total">
+            <text class="order__total-label">合计</text>
+            <text class="order__total-amount number">¥{{item.totalText}}</text>
+          </view>
+          <text class="order__shipping">{{item.shippingText}}</text>
+        </view>
+        <view class="order__actions">
+          <view
+            wx:if="{{item.isPending}}"
+            class="order__action order__action--ghost"
+            data-id="{{item.id}}"
+            bindtap="confirmReceive"
+            hover-class="order__action--pressed"
+          >
+            标记完成
+          </view>
+          <view
+            class="order__action order__action--solid"
+            data-id="{{item.id}}"
+            bindtap="buyAgain"
+            hover-class="order__action--pressed"
+          >
+            再来一篮
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <empty-state
+    wx:else
+    title="{{emptyTitle}}"
+    description="{{emptyDescription}}"
+    action-text="{{emptyAction}}"
+    bind:action="handleEmptyAction"
+  ></empty-state>
+
+  <view class="orders__footer">
+    <text>演示订单仅保存在本机，未接入支付与真实配送。</text>
+    <text class="orders__footer-note">订单含本机收货信息，共享设备使用后请清除本机数据。</text>
+  </view>
+</view>

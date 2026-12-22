@@ -1,0 +1,103 @@
+<view class="screen cart">
+  <navbar title="购物车" meta="{{navMeta}}"></navbar>
+
+  <view class="cart__head">
+    <view class="cart__head-copy">
+      <text class="cart__title">我的果篮</text>
+      <text class="cart__sub">{{store.name}} · 本地保存</text>
+    </view>
+    <text class="cart__head-count number">{{totalUnits}} 件</text>
+  </view>
+
+  <block wx:if="{{!empty}}">
+    <view class="select-row">
+      <view
+        class="checkbox {{allSelected ? 'is-checked' : ''}}"
+        bindtap="toggleAll"
+        aria-role="checkbox"
+        aria-checked="{{allSelected}}"
+      >
+        <view class="checkbox__tick"></view>
+      </view>
+      <text class="select-row__label" bindtap="toggleAll">全选</text>
+      <text class="select-row__note">已选 {{selectedCount}} 件</text>
+    </view>
+
+    <view class="lines">
+      <view class="line" wx:for="{{lines}}" wx:key="productId">
+        <view
+          class="line__check-wrap"
+          data-id="{{item.productId}}"
+          bindtap="toggleLine"
+          aria-role="checkbox"
+          aria-checked="{{item.selected}}"
+        >
+          <view class="checkbox {{item.selected ? 'is-checked' : ''}}">
+            <view class="checkbox__tick"></view>
+          </view>
+        </view>
+
+        <image
+          class="line__image"
+          src="{{item.product.image}}"
+          mode="aspectFill"
+          data-id="{{item.productId}}"
+          bindtap="openDetail"
+          lazy-load="{{true}}"
+        ></image>
+
+        <view class="line__body">
+          <view class="line__top">
+            <text class="line__category">{{item.product.categoryName}}</text>
+            <text class="line__remove" data-id="{{item.productId}}" bindtap="removeLine">移除</text>
+          </view>
+
+          <text class="line__name">{{item.product.name}}</text>
+          <text class="line__spec">{{item.product.spec}} · {{item.product.origin}}</text>
+
+          <view class="line__foot">
+            <view class="line__price number">
+              <text class="line__currency">¥</text>{{item.lineTotalText}}
+            </view>
+            <view class="line__stepper">
+              <qty-stepper
+                value="{{item.qty}}"
+                data-id="{{item.productId}}"
+                compact="{{true}}"
+                bind:change="changeQty"
+              ></qty-stepper>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="cart__note">满 ¥58 免运费 · 未满收取 ¥5 · 支持到店自取</view>
+
+    <view class="cart__summary">
+      <view class="cart__summary-top">
+        <text class="cart__summary-label">小计（{{selectedCount}} 件）</text>
+        <text class="cart__summary-amount number">¥{{subtotalText}}</text>
+      </view>
+      <view class="cart__summary-bottom">
+        <text class="cart__summary-hint">配送费在结算时计算</text>
+        <view
+          class="cart__checkout {{selectedCount ? '' : 'is-disabled'}}"
+          bindtap="checkout"
+          hover-class="cart__checkout--pressed"
+          aria-role="button"
+        >
+          去结算
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <empty-state
+    wx:else
+    title="果篮还是空的"
+    description="去挑一份今天新到的鲜果，或者看看当季礼盒。"
+    action-text="去挑水果"
+    bind:action="goShop"
+  ></empty-state>
+</view>

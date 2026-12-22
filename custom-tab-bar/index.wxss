@@ -1,0 +1,116 @@
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #fffdf6;
+  border-radius: 30rpx 30rpx 0 0;
+  box-shadow: 0 -10rpx 30rpx rgba(79, 50, 25, 0.09);
+}
+
+.number {
+  font-family: "DIN Alternate", "Helvetica Neue", "Arial Narrow", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabbar__bar {
+  display: flex;
+  align-items: flex-end;
+  height: 120rpx;
+  padding: 0 4rpx 12rpx;
+}
+
+.tabbar__item {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  color: rgba(38, 37, 31, 0.48);
+}
+
+.tabbar__item--pressed {
+  opacity: 0.6;
+}
+
+.tabbar__icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 54rpx;
+}
+
+.tabbar__icon {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.tabbar__label {
+  margin-top: 4rpx;
+  color: inherit;
+  font-size: 19rpx;
+  line-height: 1.2;
+  letter-spacing: 0.3rpx;
+}
+
+.tabbar__item.is-active {
+  color: #e86735;
+}
+
+.tabbar__item.is-active .tabbar__label {
+  font-weight: 700;
+}
+
+.tabbar__item--center {
+  color: #766f61;
+}
+
+.tabbar__item--center .tabbar__icon-wrap {
+  width: 100rpx;
+  height: 100rpx;
+  margin-top: -44rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f5a76d 0%, #e96b3c 100%);
+  box-shadow: 0 10rpx 22rpx rgba(219, 92, 45, 0.28);
+}
+
+.tabbar__icon--center {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.tabbar__item--center .tabbar__label {
+  color: #766f61;
+  font-weight: 600;
+}
+
+.tabbar__item--center.is-active .tabbar__label {
+  color: #e86735;
+  font-weight: 800;
+}
+
+.tabbar__badge {
+  position: absolute;
+  right: -2rpx;
+  top: 2rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28rpx;
+  height: 28rpx;
+  padding: 0 6rpx;
+  border-radius: 14rpx;
+  border: 2rpx solid #fffdf6;
+  background: #e84e2c;
+  color: #fffdf6;
+  font-size: 15rpx;
+  line-height: 28rpx;
+  text-align: center;
+}

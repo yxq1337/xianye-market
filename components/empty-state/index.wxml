@@ -1,0 +1,21 @@
+<view class="empty">
+  <view class="empty__art" aria-hidden="{{true}}">
+    <view class="empty__ring empty__ring--outer"></view>
+    <view class="empty__ring empty__ring--inner"></view>
+    <text class="empty__fruit">🍊</text>
+    <text class="empty__leaf">🍃</text>
+    <view class="empty__dot"></view>
+  </view>
+
+  <text class="empty__title">{{title}}</text>
+  <text class="empty__desc">{{description}}</text>
+  <view
+    wx:if="{{actionText}}"
+    class="empty__action"
+    bindtap="handleAction"
+    hover-class="empty__action--pressed"
+    aria-role="button"
+  >
+    {{actionText}}
+  </view>
+</view>

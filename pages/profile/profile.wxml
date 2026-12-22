@@ -1,0 +1,153 @@
+<view class="screen profile tab-page-bottom">
+  <navbar title="会员中心" meta="鲜野市集"></navbar>
+
+  <view class="member-card">
+    <text class="member-card__fruit member-card__fruit--one">🍊</text>
+    <text class="member-card__fruit member-card__fruit--two">🍓</text>
+    <text class="member-card__fruit member-card__fruit--three">🍇</text>
+    <image class="member-card__logo" src="/assets/logo.png" mode="aspectFit"></image>
+
+    <view class="member-card__body">
+      <text class="member-card__kicker">鲜野会员 / XIANYE CLUB</text>
+      <block wx:if="{{member}}">
+        <text class="member-card__greeting">今天也要吃点水果。</text>
+        <view class="member-card__identity">
+          <text class="member-card__name">{{member.nickname}}</text>
+          <text class="member-card__phone number">{{maskedPhone}}</text>
+        </view>
+        <view class="member-card__tag">本机会员</view>
+      </block>
+      <block wx:else>
+        <text class="member-card__greeting">登录，把喜欢的鲜果存下来。</text>
+        <text class="member-card__guest">新客可先逛；登录只保存本机会员标识，订单与地址始终只在本机。</text>
+        <view class="member-card__login" bindtap="goLogin" hover-class="is-pressed">
+          登录 / 注册
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="stats">
+    <view class="stat" data-status="all" bindtap="goOrders" hover-class="stat--pressed">
+      <text class="stat__number number">{{orderCount}}</text>
+      <text class="stat__label">全部订单</text>
+    </view>
+    <view class="stat" data-status="PENDING" bindtap="goOrders" hover-class="stat--pressed">
+      <text class="stat__number number">{{pendingCount}}</text>
+      <text class="stat__label">待配送</text>
+    </view>
+    <view class="stat" bindtap="goCart" hover-class="stat--pressed">
+      <text class="stat__number number">{{cartCount}}</text>
+      <text class="stat__label">购物车</text>
+    </view>
+  </view>
+
+  <view class="address">
+    <view class="address__head">
+      <text class="address__title">默认地址</text>
+      <text
+        wx:if="{{hasAddress && address.address}}"
+        class="address__toggle"
+        bindtap="toggleAddress"
+      >
+        {{showFullAddress ? '隐藏完整地址' : '显示完整地址'}}
+      </text>
+      <text wx:else class="address__meta">结算时可修改</text>
+    </view>
+    <block wx:if="{{hasAddress}}">
+      <text class="address__person">
+        {{showFullAddress ? address.name : maskedName}}<text wx:if="{{address.phone}}"> · {{maskedAddressPhone}}</text>
+      </text>
+      <text class="address__detail">{{showFullAddress ? (address.address || '到店自取 · 结算时选择') : maskedAddress}}</text>
+    </block>
+    <text wx:else class="address__empty">还没有保存地址。结算时会自动记下，只存在这台设备。</text>
+  </view>
+
+  <view class="menu">
+    <view class="menu__item" data-status="all" bindtap="goOrders" hover-class="menu__item--pressed">
+      <text class="menu__emoji">🧾</text>
+      <view class="menu__label-wrap">
+        <text class="menu__label">我的订单</text>
+        <text class="menu__hint">查看所有鲜果订单</text>
+      </view>
+      <text class="menu__count number">{{orderCount}}</text>
+      <view class="menu__chevron"></view>
+    </view>
+
+    <view class="menu__item" data-status="PENDING" bindtap="goOrders" hover-class="menu__item--pressed">
+      <text class="menu__emoji">🚚</text>
+      <view class="menu__label-wrap">
+        <text class="menu__label">待配送</text>
+        <text class="menu__hint">同城配送 / 到店自取</text>
+      </view>
+      <text class="menu__count number">{{pendingCount}}</text>
+      <view class="menu__chevron"></view>
+    </view>
+
+    <view class="menu__item" bindtap="goCart" hover-class="menu__item--pressed">
+      <text class="menu__emoji">🧺</text>
+      <view class="menu__label-wrap">
+        <text class="menu__label">我的购物车</text>
+        <text class="menu__hint">本地保存，随时回来结算</text>
+      </view>
+      <text class="menu__count number">{{cartCount}}</text>
+      <view class="menu__chevron"></view>
+    </view>
+
+    <view class="menu__item" bindtap="contact" hover-class="menu__item--pressed">
+      <text class="menu__emoji">💬</text>
+      <view class="menu__label-wrap">
+        <text class="menu__label">联系客服</text>
+        <text class="menu__hint">微信 / 电话 / 营业时间</text>
+      </view>
+      <view class="menu__chevron"></view>
+    </view>
+
+    <view class="menu__item" bindtap="navigateStore" hover-class="menu__item--pressed">
+      <text class="menu__emoji">📍</text>
+      <view class="menu__label-wrap">
+        <text class="menu__label">导航到店</text>
+        <text class="menu__hint">{{store.address}}</text>
+      </view>
+      <view class="menu__chevron"></view>
+    </view>
+
+    <view class="menu__item" bindtap="storeInfo" hover-class="menu__item--pressed">
+      <text class="menu__emoji">🏪</text>
+      <view class="menu__label-wrap">
+        <text class="menu__label">门店信息</text>
+        <text class="menu__hint">{{store.hours}} · {{store.distance}}</text>
+      </view>
+      <view class="menu__chevron"></view>
+    </view>
+
+    <view class="menu__item" bindtap="about" hover-class="menu__item--pressed">
+      <text class="menu__emoji">✳️</text>
+      <view class="menu__label-wrap">
+        <text class="menu__label">关于鲜野</text>
+        <text class="menu__hint">品牌与演示说明</text>
+      </view>
+      <view class="menu__chevron"></view>
+    </view>
+
+    <view wx:if="{{member}}" class="menu__item" bindtap="logout" hover-class="menu__item--pressed">
+      <text class="menu__emoji">↩️</text>
+      <view class="menu__label-wrap">
+        <text class="menu__label">退出登录</text>
+        <text class="menu__hint">订单和地址仍保留在本机</text>
+      </view>
+      <view class="menu__chevron"></view>
+    </view>
+  </view>
+
+  <view class="profile__danger">
+    <text class="profile__clear" bindtap="clearData">清除本机数据</text>
+    <text class="profile__clear-note">含购物车、订单、地址与会员</text>
+  </view>
+
+  <view class="profile__footer">
+    <text class="profile__footer-brand">XIANYE MARKET</text>
+    <text class="profile__footer-meta number">V{{version}} / KUNMING</text>
+    <text class="profile__footer-note">演示店铺 · 数据只在本机，退出登录仍保留</text>
+  </view>
+</view>

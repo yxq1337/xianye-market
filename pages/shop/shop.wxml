@@ -1,0 +1,66 @@
+<view class="screen shop tab-page-bottom">
+  <navbar title="全部商品" meta="{{totalCount}} 种"></navbar>
+
+  <view class="shop__head">
+    <view class="shop__title-wrap">
+      <text class="shop__title">今天想吃什么水果？</text>
+      <text class="shop__sub">当季鲜果 · 进口精选 · 礼盒 · 农场直供</text>
+    </view>
+    <text class="shop__fruit">🍊</text>
+  </view>
+
+  <view class="search" bindtap="goSearch" hover-class="search--pressed">
+    <image class="search__icon" src="/assets/icons/search.png" mode="aspectFit"></image>
+    <text class="search__placeholder">搜一搜：草莓 / 蓝莓 / 阳光玫瑰</text>
+  </view>
+
+  <scroll-view
+    class="filters"
+    scroll-x="{{true}}"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+    enable-flex="{{true}}"
+  >
+    <view class="filters__track">
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="filter {{active === item.id ? 'is-active' : ''}}"
+        data-category="{{item.id}}"
+        bindtap="selectCategory"
+        hover-class="filter--pressed"
+        aria-role="button"
+      >
+        {{item.name}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="shop__body">
+    <view class="shop__count-row">
+      <text>共 {{count}} 种鲜果</text>
+      <text>满 ¥58 免运费</text>
+    </view>
+
+    <view class="product-grid" wx:if="{{products.length}}">
+      <view class="product-grid__item" wx:for="{{products}}" wx:key="id">
+        <product-card product="{{item}}" variant="grid" bind:add="handleAdd"></product-card>
+      </view>
+    </view>
+
+    <empty-state
+      wx:else
+      title="这一类暂时空着"
+      description="换一个分类，或者看看今天的全部鲜果。"
+      action-text="查看全部"
+      bind:action="showAll"
+    ></empty-state>
+
+    <view class="shop__note">
+      <text class="shop__note-title">鲜野怎么挑果？</text>
+      <text class="shop__note-body">当季优先、产地直采，到店后再人工挑果。水果称重会有小幅浮动，礼盒以实际搭配为准。</text>
+    </view>
+  </view>
+
+  <service-fab></service-fab>
+</view>

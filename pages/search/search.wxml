@@ -1,0 +1,60 @@
+<view class="screen search-page">
+  <navbar back="{{true}}" title="搜索鲜果"></navbar>
+
+  <view class="search-bar">
+    <image class="search-bar__icon" src="/assets/icons/search.png" mode="aspectFit"></image>
+    <input
+      class="search-bar__input"
+      value="{{query}}"
+      focus="{{true}}"
+      confirm-type="search"
+      placeholder="搜一搜：草莓 / 蓝莓 / 礼盒"
+      placeholder-class="input-placeholder"
+      bindinput="handleInput"
+      bindconfirm="handleConfirm"
+      cursor-spacing="90"
+    />
+    <view wx:if="{{query}}" class="search-bar__clear" bindtap="clearSearch" hover-class="is-pressed">×</view>
+  </view>
+
+  <view wx:if="{{!query}}" class="hot">
+    <text class="hot__title">大家都在搜</text>
+    <view class="hot__list">
+      <view
+        wx:for="{{hotKeywords}}"
+        wx:key="*this"
+        class="hot__chip"
+        data-keyword="{{item}}"
+        bindtap="selectKeyword"
+        hover-class="hot__chip--pressed"
+      >
+        {{item}}
+      </view>
+    </view>
+    <view class="hot__tip">
+      <text class="hot__tip-title">今天的新鲜</text>
+      <text class="hot__tip-body">每天 08:00 上新，草莓、蓝莓和阳光玫瑰是最常被搜走的三样。</text>
+    </view>
+  </view>
+
+  <view wx:else class="results">
+    <view class="results__head">
+      <text class="results__title">搜索结果</text>
+      <text class="results__count number">{{results.length}} 种</text>
+    </view>
+
+    <view class="product-grid" wx:if="{{results.length}}">
+      <view class="product-grid__item" wx:for="{{results}}" wx:key="id">
+        <product-card product="{{item}}" variant="grid" bind:add="handleAdd"></product-card>
+      </view>
+    </view>
+
+    <empty-state
+      wx:else
+      title="没有搜到这种水果"
+      description="换一个关键词试试，或者看看草莓、蓝莓和当季礼盒。"
+      action-text="清空搜索"
+      bind:action="clearSearch"
+    ></empty-state>
+  </view>
+</view>

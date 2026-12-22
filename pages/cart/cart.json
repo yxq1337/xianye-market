@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "qty-stepper": "/components/qty-stepper/index",
+    "empty-state": "/components/empty-state/index"
+  }
+}

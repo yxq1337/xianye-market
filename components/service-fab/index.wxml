@@ -1,0 +1,11 @@
+<view
+  class="service-fab"
+  style="bottom: calc({{bottom}} + env(safe-area-inset-bottom));"
+  bindtap="handleTap"
+  hover-class="service-fab--pressed"
+  aria-role="button"
+  aria-label="联系鲜野市集"
+>
+  <image class="service-fab__icon" src="/assets/icons/chat.png" mode="aspectFit"></image>
+  <view class="service-fab__dot"></view>
+</view>

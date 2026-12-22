@@ -1,0 +1,87 @@
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 64rpx;
+  border: 1rpx solid var(--color-line, rgba(38, 37, 31, 0.12));
+  border-radius: 999rpx;
+  background: var(--color-cream, #fbf4e1);
+  overflow: hidden;
+}
+
+.stepper--compact {
+  height: 54rpx;
+}
+
+.stepper--disabled {
+  opacity: 0.4;
+}
+
+.number {
+  font-family: var(--font-number, "Helvetica Neue", sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58rpx;
+  height: 100%;
+  flex: none;
+}
+
+.stepper--compact .stepper__button {
+  width: 48rpx;
+}
+
+.stepper__button--pressed {
+  background: var(--color-orange-soft, #fde4d3);
+}
+
+.stepper__button.is-muted {
+  opacity: 0.28;
+}
+
+.stepper__value {
+  min-width: 52rpx;
+  color: var(--color-ink, #26251f);
+  font-size: 25rpx;
+  text-align: center;
+  line-height: 1;
+}
+
+.stepper--compact .stepper__value {
+  min-width: 44rpx;
+  font-size: 23rpx;
+}
+
+.stepper__minus,
+.stepper__plus {
+  position: relative;
+  width: 18rpx;
+  height: 18rpx;
+}
+
+.stepper__minus::before,
+.stepper__plus::before,
+.stepper__plus::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: var(--color-ink, #26251f);
+  transform: translate(-50%, -50%);
+  border-radius: 2rpx;
+}
+
+.stepper__minus::before,
+.stepper__plus::before {
+  width: 18rpx;
+  height: 3rpx;
+}
+
+.stepper__plus::after {
+  width: 3rpx;
+  height: 18rpx;
+}

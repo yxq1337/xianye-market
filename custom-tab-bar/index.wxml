@@ -1,0 +1,26 @@
+<view class="tabbar">
+  <view class="tabbar__bar">
+    <view
+      wx:for="{{list}}"
+      wx:key="key"
+      class="tabbar__item {{item.center ? 'tabbar__item--center' : ''}} {{selected === item.key ? 'is-active' : ''}}"
+      data-index="{{index}}"
+      bindtap="handleTap"
+      hover-class="tabbar__item--pressed"
+      aria-role="tab"
+      aria-selected="{{selected === item.key}}"
+    >
+      <view class="tabbar__icon-wrap">
+        <image
+          class="tabbar__icon {{item.center ? 'tabbar__icon--center' : ''}}"
+          src="{{item.center ? item.icon : (selected === item.key ? item.activeIcon : item.icon)}}"
+          mode="aspectFit"
+        ></image>
+        <text wx:if="{{item.badge && cartCount > 0}}" class="tabbar__badge number">
+          {{cartCount > 99 ? '99+' : cartCount}}
+        </text>
+      </view>
+      <text class="tabbar__label">{{item.text}}</text>
+    </view>
+  </view>
+</view>

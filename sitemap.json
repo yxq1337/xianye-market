@@ -1,0 +1,9 @@
+{
+  "desc": "鲜野市集 微信小程序水果店 sitemap",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

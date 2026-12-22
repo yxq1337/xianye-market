@@ -1,0 +1,134 @@
+.search-page {
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  background: var(--color-cream, #fbf4e1);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  height: 86rpx;
+  margin: 18rpx 28rpx 0;
+  padding: 0 20rpx;
+  border-radius: 999rpx;
+  background: var(--color-paper, #fffdf6);
+  box-shadow: 0 8rpx 22rpx rgba(86, 56, 27, 0.08);
+}
+
+.search-bar__icon {
+  width: 32rpx;
+  height: 32rpx;
+  flex: none;
+}
+
+.search-bar__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin-left: 12rpx;
+  color: var(--color-ink, #26251f);
+  font-size: 24rpx;
+}
+
+.search-bar__clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48rpx;
+  height: 48rpx;
+  color: var(--color-muted, #766f61);
+  font-size: 34rpx;
+  line-height: 1;
+  flex: none;
+}
+
+.hot {
+  padding: 32rpx 28rpx;
+}
+
+.hot__title {
+  display: block;
+  color: var(--color-ink, #26251f);
+  font-size: 28rpx;
+  font-weight: 800;
+  letter-spacing: 0.5rpx;
+}
+
+.hot__list {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 18rpx;
+}
+
+.hot__chip {
+  margin: 0 14rpx 14rpx 0;
+  padding: 14rpx 24rpx;
+  border: 1.5rpx solid rgba(232, 103, 53, 0.35);
+  border-radius: 999rpx;
+  background: var(--color-paper, #fffdf6);
+  color: var(--color-orange-deep, #e86735);
+  font-size: 22rpx;
+}
+
+.hot__chip--pressed {
+  opacity: 0.65;
+}
+
+.hot__tip {
+  margin-top: 34rpx;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  background: var(--color-lime, #eff4d2);
+}
+
+.hot__tip-title {
+  display: block;
+  color: var(--color-ink, #26251f);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.hot__tip-body {
+  display: block;
+  margin-top: 8rpx;
+  color: var(--color-muted, #766f61);
+  font-size: 20rpx;
+  line-height: 1.7;
+}
+
+.results {
+  margin-top: 22rpx;
+  padding-top: 22rpx;
+  border-radius: 34rpx 34rpx 0 0;
+  background: var(--color-lime, #eff4d2);
+  min-height: 640rpx;
+}
+
+.results__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 2rpx 28rpx 16rpx;
+}
+
+.results__title {
+  color: var(--color-ink, #26251f);
+  font-size: 26rpx;
+  font-weight: 800;
+}
+
+.results__count {
+  color: var(--color-muted, #766f61);
+  font-size: 18rpx;
+}
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0 24rpx;
+}
+
+.product-grid__item {
+  width: calc(33.333% - 10rpx);
+  margin-bottom: 16rpx;
+}

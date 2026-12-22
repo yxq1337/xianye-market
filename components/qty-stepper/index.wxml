@@ -1,0 +1,21 @@
+<view class="stepper {{compact ? 'stepper--compact' : ''}} {{disabled ? 'stepper--disabled' : ''}}">
+  <view
+    class="stepper__button {{value <= min ? 'is-muted' : ''}}"
+    catchtap="decrease"
+    hover-class="stepper__button--pressed"
+    aria-role="button"
+    aria-label="减少数量"
+  >
+    <view class="stepper__minus"></view>
+  </view>
+  <text class="stepper__value number">{{value}}</text>
+  <view
+    class="stepper__button {{value >= max ? 'is-muted' : ''}}"
+    catchtap="increase"
+    hover-class="stepper__button--pressed"
+    aria-role="button"
+    aria-label="增加数量"
+  >
+    <view class="stepper__plus"></view>
+  </view>
+</view>

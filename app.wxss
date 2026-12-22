@@ -1,0 +1,130 @@
+page {
+  --color-paper: #fffdf6;
+  --color-cream: #fbf4e1;
+  --color-lime: #eff4d2;
+  --color-lime-deep: #e4ecba;
+  --color-orange: #f3a06b;
+  --color-orange-deep: #e86735;
+  --color-orange-soft: #fde4d3;
+  --color-red: #e84e2c;
+  --color-ink: #26251f;
+  --color-muted: #766f61;
+  --color-subtle: #9b9385;
+  --color-line: rgba(38, 37, 31, 0.12);
+  --color-line-strong: rgba(38, 37, 31, 0.26);
+  --color-blue: #2c5a9e;
+  --color-green: #5d7a3c;
+  --font-sans: "PingFang SC", "Helvetica Neue", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-number: "DIN Alternate", "Helvetica Neue", "Arial Narrow", "Microsoft YaHei", sans-serif;
+
+  min-height: 100vh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 28rpx;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+image,
+button,
+input,
+textarea,
+scroll-view {
+  box-sizing: border-box;
+}
+
+image {
+  display: block;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: inherit;
+}
+
+button::after {
+  border: 0;
+}
+
+.screen {
+  min-height: 100vh;
+  background: var(--color-paper);
+}
+
+.page-pad {
+  padding-left: 28rpx;
+  padding-right: 28rpx;
+}
+
+.tab-page-bottom {
+  padding-bottom: calc(170rpx + env(safe-area-inset-bottom));
+}
+
+.micro-label {
+  color: var(--color-muted);
+  font-size: 20rpx;
+  letter-spacing: 1.4rpx;
+  line-height: 1.4;
+}
+
+.number {
+  font-family: var(--font-number);
+  font-variant-numeric: tabular-nums;
+}
+
+.is-pressed {
+  opacity: 0.68;
+}
+
+.input-placeholder {
+  color: rgba(38, 37, 31, 0.32);
+}
+
+.primary-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, #f5a76d 0%, #ea7041 100%);
+  color: #fffdf6;
+  border-radius: 999rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+@keyframes xy-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes xy-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xy-motion {
+    animation: none !important;
+  }
+}

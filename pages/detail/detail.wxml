@@ -1,0 +1,165 @@
+<view class="screen detail">
+  <navbar
+    back="{{true}}"
+    title="{{product ? '商品详情' : '鲜果'}}"
+    meta="{{product ? product.categoryName : ''}}"
+  ></navbar>
+
+  <block wx:if="{{product}}">
+    <view class="merchant-strip">
+      <image class="merchant-strip__logo" src="/assets/logo.png" mode="aspectFit"></image>
+      <view class="merchant-strip__info">
+        <text class="merchant-strip__name">{{store.name}}</text>
+        <text class="merchant-strip__meta">{{store.distance}} · {{store.hours}}</text>
+      </view>
+      <view class="merchant-strip__enter" bindtap="goShop" hover-class="is-pressed">进店</view>
+    </view>
+
+    <view class="delivery-strip">
+      <text class="delivery-strip__dot"></text>
+      <text>{{store.deliveryNote}} · {{store.notice}}</text>
+    </view>
+
+    <view class="detail__media">
+      <image class="detail__image" src="{{product.image}}" mode="aspectFill"></image>
+      <view wx:if="{{product.badge}}" class="detail__badge">{{product.badge}}</view>
+    </view>
+
+    <view class="detail__info">
+      <view class="detail__meta-row">
+        <text class="detail__category">{{product.categoryName}}</text>
+        <text class="detail__stock">库存 {{product.stock}}</text>
+        <text class="detail__sales">{{product.salesText}}</text>
+      </view>
+
+      <text class="detail__name">{{product.name}}</text>
+
+      <view class="detail__price-row">
+        <view class="detail__price number">
+          <text class="detail__currency">¥</text>
+          <text class="detail__price-int">{{product.priceMain}}</text>
+          <text class="detail__price-dec">.{{product.priceDec}}</text>
+        </view>
+        <text class="detail__unit">{{product.unitLabel}}</text>
+        <text wx:if="{{product.hasOriginalPrice}}" class="detail__original number">
+          ¥{{product.originalPriceText}}
+        </text>
+      </view>
+
+      <view class="detail__chips">
+        <view class="detail__chip">{{product.spec}}</view>
+        <view class="detail__chip">{{product.origin}}</view>
+        <view class="detail__chip">{{product.categoryName}}</view>
+      </view>
+
+      <view class="detail__qty-row">
+        <view class="detail__qty-copy">
+          <text class="detail__qty-title">购买数量</text>
+          <text class="detail__qty-sub">称重会有小浮动，以实际到货为准</text>
+        </view>
+        <qty-stepper value="{{qty}}" min="{{1}}" max="{{99}}" bind:change="changeQty"></qty-stepper>
+      </view>
+
+      <view class="detail__service-row">
+        <view class="detail__service"><text class="detail__service-dot"></text>48 小时内发货</view>
+        <view class="detail__service"><text class="detail__service-dot"></text>坏果包赔</view>
+        <view class="detail__service"><text class="detail__service-dot"></text>支持自提</view>
+      </view>
+    </view>
+
+    <view class="detail__block">
+      <text class="detail__block-title">果子说明</text>
+      <text class="detail__desc">{{product.description}}</text>
+      <view class="detail__storage">
+        <text class="detail__storage-label">保存方式</text>
+        <text class="detail__storage-text">{{product.storage}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{flashProducts.length}}" class="flash">
+      <view class="flash__head">
+        <view class="flash__title-wrap">
+          <text class="flash__title">今日秒杀</text>
+          <text class="flash__sub">挑几样顺路带走</text>
+        </view>
+        <text class="flash__time number">22:00 结束</text>
+      </view>
+      <scroll-view
+        class="flash__scroll"
+        scroll-x="{{true}}"
+        enhanced="{{true}}"
+        show-scrollbar="{{false}}"
+        enable-flex="{{true}}"
+      >
+        <view class="flash__track">
+          <view class="flash__item" wx:for="{{flashProducts}}" wx:key="id">
+            <product-card
+              product="{{item}}"
+              variant="rail"
+              replace="{{true}}"
+              bind:add="handleFlashAdd"
+            ></product-card>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="store-card">
+      <view class="store-card__head">
+        <image class="store-card__logo" src="/assets/logo.png" mode="aspectFit"></image>
+        <view class="store-card__info">
+          <text class="store-card__name">{{store.name}}</text>
+          <text class="store-card__meta">{{store.distance}} · {{store.hours}}</text>
+        </view>
+      </view>
+      <view class="store-card__address-row">
+        <image class="store-card__pin" src="/assets/icons/pin.png" mode="aspectFit"></image>
+        <text class="store-card__address">{{store.address}}</text>
+      </view>
+      <view class="store-card__phone-row">
+        <image class="store-card__pin" src="/assets/icons/phone.png" mode="aspectFit"></image>
+        <text class="store-card__phone number">{{store.phone}}</text>
+      </view>
+      <view class="store-card__actions">
+        <view class="store-card__action store-card__action--ghost" bindtap="handleNavigate" hover-class="is-pressed">
+          导航到店
+        </view>
+        <view class="store-card__action store-card__action--solid" bindtap="handleCall" hover-class="is-pressed">
+          拨打电话
+        </view>
+      </view>
+    </view>
+
+    <view class="detail__bottom-space"></view>
+  </block>
+
+  <empty-state
+    wx:else
+    title="没有找到这份鲜果"
+    description="它可能已经卖完了，回首页看看今天新到的水果。"
+    action-text="回首页"
+    bind:action="goHome"
+  ></empty-state>
+
+  <view wx:if="{{product}}" class="action-bar">
+    <view class="action-bar__icon-item" bindtap="goHome" hover-class="is-pressed" aria-role="button" aria-label="首页">
+      <image class="action-bar__icon" src="/assets/icons/home.png" mode="aspectFit"></image>
+      <text class="action-bar__label">首页</text>
+    </view>
+    <view class="action-bar__icon-item" bindtap="goCart" hover-class="is-pressed" aria-role="button" aria-label="购物车">
+      <view class="action-bar__cart-wrap">
+        <image class="action-bar__icon" src="/assets/icons/cart.png" mode="aspectFit"></image>
+        <text wx:if="{{cartCount}}" class="action-bar__badge number">{{cartCount > 99 ? '99+' : cartCount}}</text>
+      </view>
+      <text class="action-bar__label">购物车</text>
+    </view>
+    <view class="action-bar__icon-item" bindtap="handleContact" hover-class="is-pressed" aria-role="button" aria-label="客服">
+      <image class="action-bar__icon" src="/assets/icons/chat.png" mode="aspectFit"></image>
+      <text class="action-bar__label">客服</text>
+    </view>
+    <view class="action-bar__buttons">
+      <view class="action-bar__add" bindtap="addToCart" hover-class="is-pressed">加入购物车</view>
+      <view class="action-bar__buy" bindtap="buyNow" hover-class="is-pressed">立即购买</view>
+    </view>
+  </view>
+</view>

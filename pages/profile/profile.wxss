@@ -1,0 +1,336 @@
+.profile {
+  padding-bottom: calc(170rpx + env(safe-area-inset-bottom));
+  background: var(--color-cream, #fbf4e1);
+}
+
+.member-card {
+  position: relative;
+  margin: 20rpx 24rpx 0;
+  padding: 26rpx 26rpx 28rpx;
+  min-height: 330rpx;
+  overflow: hidden;
+  border-radius: 26rpx;
+  background: linear-gradient(135deg, #f6ad72 0%, #eb7040 100%);
+  box-shadow: 0 14rpx 30rpx rgba(213, 90, 42, 0.2);
+  color: #fffdf6;
+}
+
+.member-card__logo {
+  position: absolute;
+  right: 24rpx;
+  top: 24rpx;
+  width: 104rpx;
+  height: 104rpx;
+  padding: 8rpx;
+  border-radius: 50%;
+  background: rgba(255, 253, 246, 0.9);
+}
+
+.member-card__fruit {
+  position: absolute;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.member-card__fruit--one {
+  right: 148rpx;
+  top: 26rpx;
+  font-size: 56rpx;
+  transform: rotate(-12deg);
+}
+
+.member-card__fruit--two {
+  right: 56rpx;
+  bottom: 20rpx;
+  font-size: 46rpx;
+  transform: rotate(14deg);
+}
+
+.member-card__fruit--three {
+  right: 204rpx;
+  bottom: 54rpx;
+  font-size: 38rpx;
+  transform: rotate(-8deg);
+}
+
+.member-card__body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 500rpx;
+}
+
+.member-card__kicker {
+  color: rgba(255, 253, 246, 0.78);
+  font-family: var(--font-number, "Helvetica Neue", sans-serif);
+  font-size: 16rpx;
+  letter-spacing: 1.6rpx;
+}
+
+.member-card__greeting {
+  display: block;
+  margin-top: 24rpx;
+  font-size: 36rpx;
+  font-weight: 900;
+  letter-spacing: -0.8rpx;
+  line-height: 1.2;
+}
+
+.member-card__guest {
+  display: block;
+  margin-top: 8rpx;
+  color: rgba(255, 253, 246, 0.82);
+  font-size: 19rpx;
+  line-height: 1.6;
+}
+
+.member-card__identity {
+  display: flex;
+  align-items: baseline;
+  margin-top: 12rpx;
+}
+
+.member-card__name {
+  font-size: 27rpx;
+  font-weight: 800;
+}
+
+.member-card__phone {
+  margin-left: 12rpx;
+  color: rgba(255, 253, 246, 0.76);
+  font-size: 19rpx;
+}
+
+.member-card__tag {
+  margin-top: 16rpx;
+  padding: 5rpx 12rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 253, 246, 0.2);
+  color: #fffdf6;
+  font-size: 17rpx;
+  letter-spacing: 0.5rpx;
+}
+
+.member-card__login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64rpx;
+  margin-top: 20rpx;
+  padding: 0 28rpx;
+  border-radius: 999rpx;
+  background: #fffdf6;
+  color: var(--color-orange-deep, #e86735);
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.stats {
+  display: flex;
+  margin: 18rpx 24rpx 0;
+  padding: 18rpx 10rpx;
+  border-radius: 20rpx;
+  background: var(--color-paper, #fffdf6);
+  box-shadow: 0 8rpx 22rpx rgba(82, 53, 27, 0.05);
+}
+
+.stat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rpx 0;
+}
+
+.stat--pressed {
+  opacity: 0.6;
+}
+
+.stat__number {
+  color: var(--color-orange-deep, #e86735);
+  font-size: 34rpx;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.stat__label {
+  margin-top: 7rpx;
+  color: var(--color-muted, #766f61);
+  font-size: 18rpx;
+}
+
+.address {
+  margin: 18rpx 24rpx 0;
+  padding: 20rpx;
+  border-radius: 20rpx;
+  background: var(--color-lime, #eff4d2);
+}
+
+.address__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.address__title {
+  color: var(--color-ink, #26251f);
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.address__meta,
+.address__toggle {
+  color: var(--color-muted, #766f61);
+  font-size: 17rpx;
+}
+
+.address__toggle {
+  text-decoration: underline;
+  text-underline-offset: 4rpx;
+}
+
+.address__person {
+  display: block;
+  margin-top: 10rpx;
+  color: var(--color-ink, #26251f);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.address__detail {
+  display: block;
+  margin-top: 4rpx;
+  color: var(--color-muted, #766f61);
+  font-size: 19rpx;
+  line-height: 1.5;
+}
+
+.address__empty {
+  display: block;
+  margin-top: 10rpx;
+  color: var(--color-muted, #766f61);
+  font-size: 19rpx;
+  line-height: 1.6;
+}
+
+.menu {
+  margin: 18rpx 24rpx 0;
+  padding: 0 20rpx;
+  border-radius: 20rpx;
+  background: var(--color-paper, #fffdf6);
+  box-shadow: 0 8rpx 22rpx rgba(82, 53, 27, 0.05);
+}
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  min-height: 94rpx;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid var(--color-line, rgba(38, 37, 31, 0.1));
+}
+
+.menu__item:last-child {
+  border-bottom: 0;
+}
+
+.menu__item--pressed {
+  opacity: 0.58;
+}
+
+.menu__emoji {
+  width: 48rpx;
+  font-size: 30rpx;
+  line-height: 1;
+  flex: none;
+}
+
+.menu__label-wrap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin-left: 10rpx;
+}
+
+.menu__label {
+  color: var(--color-ink, #26251f);
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.menu__hint {
+  margin-top: 3rpx;
+  color: var(--color-muted, #766f61);
+  font-size: 17rpx;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu__count {
+  margin-right: 10rpx;
+  color: var(--color-orange-deep, #e86735);
+  font-size: 19rpx;
+}
+
+.menu__chevron {
+  width: 11rpx;
+  height: 11rpx;
+  border-top: 1.5rpx solid var(--color-subtle, #9b9385);
+  border-right: 1.5rpx solid var(--color-subtle, #9b9385);
+  transform: rotate(45deg);
+  flex: none;
+}
+
+.profile__danger {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 24rpx 28rpx 0;
+  padding-top: 18rpx;
+  border-top: 1rpx solid var(--color-line, rgba(38, 37, 31, 0.12));
+}
+
+.profile__clear {
+  color: var(--color-orange-deep, #e86735);
+  font-size: 20rpx;
+  text-decoration: underline;
+  text-underline-offset: 4rpx;
+}
+
+.profile__clear-note {
+  color: var(--color-subtle, #9b9385);
+  font-size: 16rpx;
+}
+
+.profile__footer {
+  margin: 42rpx 28rpx 0;
+}
+
+.profile__footer-brand {
+  display: block;
+  color: var(--color-ink, #26251f);
+  font-family: var(--font-number, "Helvetica Neue", sans-serif);
+  font-size: 19rpx;
+  font-weight: 700;
+  letter-spacing: 1.8rpx;
+}
+
+.profile__footer-meta {
+  display: block;
+  margin-top: 4rpx;
+  color: var(--color-subtle, #9b9385);
+  font-size: 15rpx;
+  letter-spacing: 1.3rpx;
+}
+
+.profile__footer-note {
+  display: block;
+  margin-top: 12rpx;
+  color: var(--color-subtle, #9b9385);
+  font-size: 17rpx;
+}

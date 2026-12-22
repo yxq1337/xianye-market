@@ -1,0 +1,38 @@
+<view
+  class="card card--{{variant}}"
+  hover-class="card--pressed"
+  bindtap="openDetail"
+  aria-role="button"
+  aria-label="{{product.name}}，{{product.priceText}}元"
+>
+  <view class="card__media">
+    <image class="card__image" src="{{product.image}}" mode="aspectFill" lazy-load="{{true}}"></image>
+    <view wx:if="{{product.badge}}" class="card__badge">{{product.badge}}</view>
+    <view
+      wx:if="{{showAdd}}"
+      class="card__add"
+      catchtap="handleAdd"
+      hover-class="card__add--pressed"
+      aria-role="button"
+      aria-label="把{{product.name}}加入购物车"
+    >
+      <view class="card__plus"></view>
+    </view>
+  </view>
+
+  <view class="card__body">
+    <text class="card__name">{{product.name}}</text>
+    <view class="card__price-row">
+      <view class="card__price number">
+        <text class="card__currency">¥</text>
+        <text class="card__price-int">{{product.priceMain}}</text>
+        <text class="card__price-dec">.{{product.priceDec}}</text>
+      </view>
+      <text class="card__unit">{{product.unitLabel}}</text>
+      <text wx:if="{{product.hasOriginalPrice}}" class="card__original number">
+        ¥{{product.originalPriceText}}
+      </text>
+    </view>
+    <text wx:if="{{variant === 'rail'}}" class="card__spec">{{product.spec}} · {{product.origin}}</text>
+  </view>
+</view>
